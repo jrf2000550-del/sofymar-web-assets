@@ -1,3 +1,4 @@
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
 /* ======================================================================
    TOKENS
    ====================================================================== */
@@ -16,7 +17,7 @@
   --titanio:#A6A6AA;
   --muted:#7E8088;
 
-  --f-h:"Manrope",system-ui,sans-serif;
+  --f-h:"General Sans","Manrope",system-ui,sans-serif;
   --f-b:"Inter",system-ui,sans-serif;
   --f-m:"JetBrains Mono",ui-monospace,monospace;
 

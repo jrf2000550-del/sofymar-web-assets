@@ -572,6 +572,80 @@ function track(evento) {}
     }
   }
 
+
+  /* ===== CAPA IA ===== */
+  /* el título del hero aparece como texto generado por IA */
+  const h1 = document.querySelector('.hero .h1');
+  if (h1 && !reduce) {
+    const toks = [];
+    const wrap = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(w => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+            const sp = document.createElement('span'); sp.className = 'tk'; sp.textContent = w; frag.appendChild(sp); toks.push(sp);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrap(n);
+      });
+    };
+    wrap(h1);
+    const caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true'); h1.appendChild(caret);
+    toks.forEach((t, i) => setTimeout(() => t.classList.add('on'), 250 + i * 70));
+    setTimeout(() => caret.remove(), 250 + toks.length * 70 + 2600);
+  }
+
+  /* Sofya escribiendo en vivo en el hero */
+  const chat = document.querySelector('[data-ai-chat]');
+  if (chat) {
+    const ms = [...chat.querySelectorAll('.m:not(.typing)')], typing = chat.querySelector('.typing');
+    const tags = [...document.querySelectorAll('[data-ai-tags] span')];
+    const clock = document.querySelector('[data-ai-clock]');
+    if (reduce) { ms.forEach(m => m.classList.add('show')); tags.forEach(t => t.classList.add('show')); }
+    else {
+      const run = () => {
+        ms.forEach(m => m.classList.remove('show')); tags.forEach(t => t.classList.remove('show'));
+        let t = 600;
+        ms.forEach((m, i) => {
+          const isOut = m.classList.contains('out');
+          if (isOut) { setTimeout(() => { typing.classList.add('show'); chat.appendChild(typing); }, t); t += 1100; }
+          setTimeout(() => { if (isOut) typing.classList.remove('show'); m.classList.add('show'); chat.insertBefore(m, typing); if (clock) clock.textContent = '23:0' + (4 + Math.min(i, 5)); }, t);
+          t += isOut ? 900 : 1200;
+        });
+        tags.forEach((g, i) => setTimeout(() => g.classList.add('show'), t + i * 350));
+        setTimeout(run, t + 6000);
+      };
+      run();
+    }
+  }
+
+  /* el sistema procesa paso a paso */
+  $$('.pipe').forEach(pipe => {
+    const st = [...pipe.querySelectorAll('.stage')]; if (!st.length) return;
+    st.forEach(s => { if (!s.querySelector('.proc')) { const p = document.createElement('span'); p.className = 'proc'; p.textContent = 'Procesando con IA'; s.appendChild(p); } });
+    if (reduce) return;
+    let i = 0, timer = null;
+    const step = () => { st.forEach((s, k) => s.classList.toggle('on', k === i)); i = (i + 1) % st.length; };
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !timer) { step(); timer = setInterval(step, 1500); }
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }), { threshold: .3 }).observe(pipe);
+  });
+
+  /* escaneo IA sobre la foto principal de "Por qué existe" */
+  const hudA = document.querySelector('.mani-vis .hud.a');
+  if (hudA && !hudA.classList.contains('ai-scan')) { hudA.classList.add('ai-scan'); const l = document.createElement('span'); l.className = 'scan-lbl'; l.textContent = 'Analizando con IA'; hudA.appendChild(l); }
+
+  /* luz que sigue al cursor */
+  if (!reduce && matchMedia('(hover:hover) and (min-width:1000px)').matches) {
+    $$('.sec.grid-bg').forEach(sec => sec.addEventListener('pointermove', e => {
+      const r = sec.getBoundingClientRect();
+      sec.style.setProperty('--mx', (e.clientX - r.left) + 'px'); sec.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true }));
+  }
+
   let tick = false;
   addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { ui(); if (scrub) upd(); sprogUpd(); lineUpd(); snUpd(); tick = false; }); }, { passive: true });
   addEventListener('resize', () => scrub && upd());
