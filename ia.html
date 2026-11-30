@@ -398,50 +398,19 @@
     <form class="form rv" id="waForm" novalidate>
       <span id="formulario" class="form-anchor"></span>
       <div id="formBody">
-        <h3>Dejanos tus datos</h3>
-        <p class="muted">Completalo y te escribimos por WhatsApp. Lo recibe directo nuestro equipo.</p>
-        <div class="field"><label for="fName">Tu nombre</label><input id="fName" name="nombre" autocomplete="name" placeholder="¿Cómo te llamás?" required></div>
+        <h3>Empezá hoy. Te contactamos en menos de 15 minutos.</h3>
+        <div class="field"><label for="fName">Nombre</label><input id="fName" name="nombre" autocomplete="name" placeholder="¿Cómo te llamás?" required></div>
         <div class="field"><label for="fPhone">WhatsApp</label><input id="fPhone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+591 7xxxxxxx" required></div>
-        <div class="field"><label for="fBiz">Inmobiliaria, empresa o marca personal</label><input id="fBiz" name="negocio" autocomplete="organization" placeholder="Tu inmobiliaria, oficina o proyecto"></div>
-        <div class="field"><label for="fSol">¿Qué te interesa?</label>
-          <select id="fSol" name="interes">
-            <option value="el ecosistema completo">El ecosistema completo</option>
-            <option value="SOFYMAR IA">SOFYMAR IA · IA + CRM</option>
-            <option value="SOFYMAR MEDIA">SOFYMAR MEDIA · Contenido audiovisual</option>
-            <option value="SOFYMAR WEB">SOFYMAR WEB · Landing, web o showroom</option>
-            <option value="SOFYMAR AI VISUAL">SOFYMAR AI VISUAL · Visualización con IA</option>
-            <option value="SOFYMAR CORE">SOFYMAR CORE · Novedades</option>
-          </select>
-        </div>
-        <div id="mediaFields" class="media-fields" hidden>
-          <div class="field"><label for="fTipo">¿Qué tipo de contenido necesitás?</label>
-            <select id="fTipo" name="tipo_contenido">
-              <option value="">Elegí una opción</option>
-              <option>Videos de propiedades o proyectos</option>
-              <option>Contenido para mi marca personal</option>
-              <option>Tour inmobiliario con cámara y dron</option>
-              <option>Edición de material existente</option>
-              <option>Otro proyecto audiovisual</option>
-            </select>
-          </div>
-          <div class="field"><label for="fObj">¿Cuál es tu principal objetivo?</label>
-            <select id="fObj" name="objetivo">
-              <option value="">Elegí una opción</option>
-              <option>Presentar una propiedad</option>
-              <option>Captar potenciales clientes</option>
-              <option>Fortalecer mi marca personal</option>
-              <option>Planificar contenido mensual</option>
-            </select>
-          </div>
-          <div class="field"><label for="fFecha">Fecha de grabación deseada (opcional)</label><input id="fFecha" name="fecha_grabacion" type="date"></div>
-        </div>
-        <div class="field"><label for="fMsg">Contanos brevemente</label><textarea id="fMsg" name="mensaje" placeholder="Qué querés mejorar y qué objetivo tenés"></textarea></div>
+        <input type="hidden" id="fBiz" name="negocio" value="">
+        <input type="hidden" id="fSol" name="interes" value="el ecosistema completo">
+        <input type="hidden" id="fMsg" name="mensaje" value="">
+        <div id="mediaFields" hidden><input type="hidden" id="fTipo" value=""><input type="hidden" id="fObj" value=""><input type="hidden" id="fFecha" value=""></div>
         <div class="hp" aria-hidden="true"><label for="fWeb">No completar</label><input id="fWeb" name="web" tabindex="-1" autocomplete="off"></div>
-        <button class="btn btn-gold" id="fSubmit" type="submit" data-event="form_contacto_enviar">Enviar mis datos <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-gold" id="fSubmit" type="submit" data-event="form_contacto_enviar">Quiero que me contacten <span class="arr" aria-hidden="true">→</span></button>
         <p class="err" id="fErr" role="alert"></p>
       <a class="btn btn-line" id="fGo" href="#" target="_blank" rel="noopener" hidden style="width:100%;margin-top:10px">Abrir WhatsApp con tu mensaje <span class="arr" aria-hidden="true">→</span></a>
-        <p class="fine">Usamos tus datos solo para contactarte por tu consulta. No los compartimos.</p>
-        <a class="link" id="fWa" data-wa="general" href="https://wa.me/59177192180" target="_blank" rel="noopener" data-event="form_contacto_whatsapp" style="margin-top:6px">Prefiero escribir por WhatsApp →</a>
+        <p class="fine">Usamos tu WhatsApp solo para contactarte. Sin spam.</p>
+        <a class="link" id="fWa" data-wa="general" href="https://wa.me/59177192180" target="_blank" rel="noopener" hidden>WhatsApp</a>
       </div>
       <div id="formOk" class="form-ok" role="status" tabindex="-1" hidden>
         <span class="ok-ic" aria-hidden="true"><svg><use href="#i-check"/></svg></span>

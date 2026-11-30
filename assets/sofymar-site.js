@@ -370,7 +370,7 @@ function track(evento) {}
   if (form) {
     // las opciones de la izquierda eligen el interés y llevan al formulario
     $$('[data-interes]').forEach(a => a.addEventListener('click', () => {
-      const sel = $('fSol'); [...sel.options].forEach(o => { if (o.value === a.dataset.interes) sel.value = o.value; });
+      const sel = $('fSol'); if (sel) sel.value = a.dataset.interes;
       setTimeout(() => $('fName').focus({ preventScroll: true }), 400);
     }));
     // en cada página, el interés llega preseleccionado
@@ -381,9 +381,9 @@ function track(evento) {}
     const utm = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(k => { if (params.get(k)) utm[k] = params.get(k); });
     // MEDIA: se piden los datos de la sesión de grabación
     const mf = $('mediaFields'), selInt = $('fSol');
-    const toggleMedia = () => { mf.hidden = selInt.value !== 'SOFYMAR MEDIA'; };
+    const toggleMedia = () => { mf.hidden = true; };
     selInt.addEventListener('change', toggleMedia); toggleMedia();
-    const hoy = new Date(); hoy.setDate(hoy.getDate() + 1); $('fFecha').min = hoy.toISOString().slice(0, 10);
+    const hoy = new Date(); hoy.setDate(hoy.getDate() + 1); if ($('fFecha').type === 'date') $('fFecha').min = hoy.toISOString().slice(0, 10);
     let enviando = false;
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -416,7 +416,7 @@ function track(evento) {}
           track('form_contacto_enviado'); ok('Recibimos tus datos', 'Te escribimos por WhatsApp en cuanto los veamos. Si querés avanzar ya, escribinos vos.');
         } catch (x) {
           err.textContent = 'No pudimos enviar tus datos. Probá de nuevo o escribinos por WhatsApp.'; btn.innerHTML = label; btn.disabled = false; enviando = false;
-          const w = $('fWa'); w.href = waUrl(texto);
+          const w = $('fWa'); w.href = waUrl(texto); w.hidden = false; w.textContent = 'Escribir por WhatsApp →';
         }
       } else {
         // sin webhook conectado: no se simula un envío, se abre WhatsApp con el mensaje armado
